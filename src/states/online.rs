@@ -42,8 +42,8 @@ fn move_to_diagnosing(config: &Config, logger: &mut Logger) -> ConnectionState {
     logger.add_large_separator();
     logger.add_log_line(format!(
         "🟡 Target '{}' and secondary target '{}' failed to answer",
-        &config.current_target(),
-        &config.next_target()
+        config.current_target(),
+        config.next_target()
     ));
     logger.add_large_separator();
 

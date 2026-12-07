@@ -37,7 +37,7 @@ fn end_complete_network_outage(config: &Config, logger: &mut Logger) -> Connecti
         "🟢 Connection with secondary internal target established at {now}"
     ));
     logger.add_small_separator();
-    logger.add_log_line(format!("Checking router at {}", &config.router_ip));
+    logger.add_log_line(format!("Checking router at {}", config.router_ip));
 
     if is_answering_ping(
         &config.router_ip,

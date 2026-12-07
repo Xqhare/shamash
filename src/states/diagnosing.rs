@@ -26,7 +26,7 @@ pub fn diagnosing(config: &mut Config, logger: &mut Logger) -> ConnectionState {
 
     logger.add_log_line(format!("🟡 Diagnosing - {now}"));
     logger.add_small_separator();
-    logger.add_log_line(format!("Checking router at {}", &config.router_ip));
+    logger.add_log_line(format!("Checking router at {}", config.router_ip));
 
     if is_answering_ping(
         &config.router_ip,
@@ -129,13 +129,13 @@ fn secondary_check_successful(config: &mut Config, logger: &mut Logger) -> Conne
 
     logger.add_log_line(format!(
         "🟢 Connection established with secondary internal target '{}' at {}",
-        &config.next_target(),
+        config.next_target(),
         now
     ));
     logger.add_small_separator();
     logger.add_log_line(format!(
         "Retrying connection with Router at {} in {} seconds",
-        &config.router_ip,
+        config.router_ip,
         config.interval_recovery.as_secs_f64()
     ));
     logger.add_small_separator();
@@ -158,7 +158,7 @@ fn secondary_check_unsuccessful(config: &mut Config, logger: &mut Logger) -> Con
 
     logger.add_log_line(format!(
         "🔴 Connection not established with secondary internal target '{}' at {}",
-        &config.next_target(),
+        config.next_target(),
         now
     ));
     logger.add_log_line("🔴 Declaring total network outage".to_string());

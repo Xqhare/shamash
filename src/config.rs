@@ -48,13 +48,16 @@ impl Config {
             } else {
                 config
                     .get("secondary_internal_target")
-                    .map(|val| val.to_string())
+                    .map(std::string::ToString::to_string)
             }
         };
         Self {
             router_ip,
             secondary_internal_target,
-            targets: targets.iter().map(|val| val.to_string()).collect(),
+            targets: targets
+                .iter()
+                .map(std::string::ToString::to_string)
+                .collect(),
             index: 0,
             interval_normal: Duration::from_secs(1),
             interval_recovery: Duration::from_millis(333),

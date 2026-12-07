@@ -58,7 +58,7 @@ fn test_outside_connection_successful(config: &Config, logger: &mut Logger) -> C
 
     logger.add_log_line(format!(
         "🟢 Outside test connection successful with target '{}' at {}",
-        &config.current_target(),
+        config.current_target(),
         now
     ));
     logger.add_large_separator();
@@ -75,7 +75,7 @@ fn test_outside_connection_unsuccessful(config: &Config, logger: &mut Logger) ->
 
     logger.add_log_line(format!(
         "🟡 Outside test connection unsuccessful with target '{}' at {}",
-        &config.current_target(),
+        config.current_target(),
         now
     ));
     logger.add_small_separator();
@@ -97,7 +97,7 @@ fn move_to_online(config: &Config, logger: &mut Logger) -> ConnectionState {
 
     logger.end_log(format!(
         "🟢 Outside test connection successful with target '{}' at {}",
-        &config.current_target(),
+        config.current_target(),
         now
     ));
 

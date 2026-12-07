@@ -25,7 +25,7 @@ pub fn isp_outage(config: &Config, logger: &mut Logger) -> Option<ConnectionStat
 
         logger.add_log_line(format!(
             "🟢 Connection established with target '{}' at {}",
-            &config.current_target(),
+            config.current_target(),
             now
         ));
 
@@ -54,7 +54,7 @@ fn secondary_test_successful(config: &Config, logger: &mut Logger) -> Connection
 
     logger.end_log(format!(
         "🟢 Connection established with second target '{}' at {}",
-        &config.next_target(),
+        config.next_target(),
         now
     ));
 
@@ -68,7 +68,7 @@ fn secondary_test_unsuccessful(config: &Config, logger: &mut Logger) -> Option<C
 
     logger.add_log_line(format!(
         "🟡 Connection not established with second target '{}' at {}",
-        &config.next_target(),
+        config.next_target(),
         now
     ));
     logger.add_log_line("🔴 Continuing ISP outage".to_string());
