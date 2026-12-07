@@ -24,7 +24,7 @@ impl Config {
         }
         let config_file = json(config_file_path).expect("Failed to read config file");
         let config = config_file
-            .to_object()
+            .into_object()
             .expect("Failed to parse config file");
         let router_ip = env::var("ROUTER_IP").unwrap_or_else(|_| {
             config
@@ -41,23 +41,20 @@ impl Config {
         let targets = config
             .get("targets")
             .expect("No Key: targets in config")
-            .to_array();
+            .into_array();
         let secondary_internal_target: Option<String> = {
             if let Ok(s) = env::var("SECONDARY_INTERNAL_TARGET") {
                 Some(s)
             } else {
                 config
                     .get("secondary_internal_target")
-                    .map(mawu::mawu_value::MawuValue::to_string)
+                    .map(|val| val.to_string())
             }
         };
         Self {
             router_ip,
             secondary_internal_target,
-            targets: targets
-                .iter()
-                .map(mawu::mawu_value::MawuValue::to_string)
-                .collect(),
+            targets: targets.iter().map(|val| val.to_string()).collect(),
             index: 0,
             interval_normal: Duration::from_secs(1),
             interval_recovery: Duration::from_millis(333),

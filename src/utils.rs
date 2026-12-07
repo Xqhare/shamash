@@ -3,7 +3,8 @@ use std::{
     time::Duration,
 };
 
-use mawu::{mawu_value::MawuValue, write_pretty};
+use aequa::{Array, Object};
+use mawu::{XffValue, mawu_value::MawuValue, write_pretty};
 
 use crate::{config::CONFIG_FILE_PATH, log::Logger, states::ConnectionState};
 
@@ -86,16 +87,17 @@ const ROUTER_IP: &str = "192.168.178.1";
 const SECONDARY_INTERNAL_TARGET: &str = "192.168.178.2";
 
 pub fn generate_and_write_config_file() {
-    let mut file = MawuValue::new_object();
+    let mut file = Object::new();
 
-    file.object_insert("router_ip", ROUTER_IP);
-    file.object_insert("secondary_internal_target", SECONDARY_INTERNAL_TARGET);
-    let mut targets = MawuValue::new_array();
+    file.insert("router_ip", ROUTER_IP);
+    file.insert("secondary_internal_target", SECONDARY_INTERNAL_TARGET);
+    let mut targets = Array::new();
     for (i, target) in TARGETS.iter().enumerate() {
-        targets.array_insert(i, MawuValue::from(*target));
+        targets.insert(i, XffValue::from(*target));
     }
-    file.object_insert("targets", targets);
-    file.object_insert("log_dir_path", LOG_DIR_PATH);
+    file.insert("targets", targets);
+    file.insert("log_dir_path", LOG_DIR_PATH);
 
-    write_pretty(CONFIG_FILE_PATH, &file, 4).expect("Failed to write config file");
+    write_pretty(CONFIG_FILE_PATH, MawuValue::Object(file), 4)
+        .expect("Failed to write config file");
 }
